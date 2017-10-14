@@ -2,6 +2,7 @@
 This page describes the components used in control and power systems of the rover. The chassis and motor details are described on the page of each rover. The rover overview page is here.
 
 ## Raspberry Pi 3
+![Raspberry Pi 3](https://github.com/murrayireland/Rover-Code/blob/master/images/Raspberry_Pi_3.jpg)
 
 ## Motor Controllers
 ### RasPiRobot Board v3
