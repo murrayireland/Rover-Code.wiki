@@ -1,8 +1,6 @@
-# Lynxmotion 4WD3 Specification
-
 ![](https://github.com/murrayireland/Rover-Code/blob/master/images/Lynxmotion_4WD3.png)
 
-## Components
+# Components
 | Component | Description |
 | - | - |
 | Controller | [Raspberry Pi 3](https://github.com/murrayireland/Rover-Code/wiki/Rover-Components#raspberry-pi-3) |
@@ -11,12 +9,12 @@
 | Power | [7.4 V 3200 mAh LiPo battery](https://github.com/murrayireland/Rover-Code/wiki/Rover-Components#74-v-2s-3600-mah-lipo), via [3 A UBEC](https://github.com/murrayireland/Rover-Code/wiki/Rover-Components#turnigy-3-a-ubec) |
 | Sensors | [Sense HAT](https://github.com/murrayireland/Rover-Code/wiki/Rover-Components#sense-hat) |
 
-## Controller
+# Controller
 
-### Raspberry Pi Pin Allocation
-#### Key
+## Raspberry Pi Pin Allocation
+### Key
 
-#### Allocation
+### Allocation
 | Pin | Use | Type | Use | Pin |
 | - | - | - | - | - |
 | 1 | 3.3 V to Vcc |  | 5 V blocked | 2 |
