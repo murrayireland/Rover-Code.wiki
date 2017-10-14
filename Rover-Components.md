@@ -23,4 +23,4 @@ This page describes the components used in control and power systems of the rove
 
 ### 7.4 V 2S 3600 mAh LiPo
 
-### UBEC
+### Turnigy 3 A UBEC
