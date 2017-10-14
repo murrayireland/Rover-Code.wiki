@@ -25,6 +25,14 @@
 | Vcc | |
 | GND | Battery -, GND |
 | PWMB | GPIO13 |
-| PWMB | GPIO13 |
-| PWMB | GPIO13 |
-| PWMB | GPIO13 |
+| BIN2 | GPIO19 |
+| BIN1| GPIO26 |
+| STBY | GPIO12 |
+| AIN1 | GPIO16 |
+| AIN2 | GPIO20 |
+| PWMA | GPIO21 |
+| Vmotor + | |
+| Vmotor - | |
+| MOTORA | Left motor |
+| GND | |
+| MOTORB | Right motor |
