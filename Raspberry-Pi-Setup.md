@@ -2,65 +2,56 @@
 This is detailed extensively elsewhere online, so I won't cover it here. But do it before you do anything else.
 
 # Wifi
-Connect to existing network
-	1. Scan for wifi networks
-		a. sudo iwlist wlan0 scan
-	2. Add network details to wpa-supplicant
-		a. sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
-		b. network={    ssid="SPROGnet"    psk="sprog2017"    priority=1    id_str="sprogstation"}
-		c. network={    ssid="SuperSporkman"    psk="1987sandwich"    priority=2    id_str="surface"}
-		d. Save and exit
-	3. Configure IP address to be manual for the chosen network
-		a. sudo nano /etc/network/interfaces
-		b. allow-hotplug wlan0iface wlan0 inet manualwpa-roam /etc/wpa_supplicant/wpa_supplicant.confiface surface inet static    address 192.168.137.XX    netmask 255.255.255.0    gateway 192.168.137.1    dns-nameservers 192.168.137.1iface sprogstation inet static    address 192.168.137.XX    netmask 255.255.255.0    gateway 192.168.137.1    dns-nameservers 192.168.137.1
-	4. Reboot and make sure resolve.conf has the correct nameserver
-		a. sudo nano /etc/resolv.conf
-		b. nameserver 192.168.137.1
+## Connect to existing network
+Scan for wifi networks: `sudo iwlist wlan0 scan`
 
-Bluetooth
-	1. Scan for available Bluetooth devices
-		a. hcitool scan
-	2. Pair, trust and connect to bluetooth device
-		a. sudo bluetoothctl
-		b. agent on
-		c. default-agent
-		d. scan on
-		e. pair XX:XX:XX:XX:XX
-		f. trust XX:XX:XX:XX:XX
-		g. connect XX:XX:XX:XX:XX
+Open `wpa-supplicant`: `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`
 
-File Sharing
-How-To: Share a folder with a Windows computer from a Raspberry Pi - Raspberry Pi HQ
-	1. Install Samba
-		a. sudo apt-get install samba samba-common-bin
-	2. Configure Samba
-		a. sudo nano /etc/samba/smb.conf
-	3. Ensure following parameters are set
-		a. workgroup = WORKGROUP
-		b. wins support = yes
-	4. Add following to bottom of file
-		a. [PiShare]comment=Raspberry Pi Sharepath=/home/pibrowseable=Yeswriteable=Yesonly guest=Nocreate mask=0777directory mask=0777public=No
-	5. Set up Samba password for user pi
-		a. sudo smbpasswd -a pi
-		b. Enter password twice
+Then add the following network details:
+```
+network={
+    ssid="network_name" # Name of the network
+    psk="password"      # Password to connect to network
+    priority=1          # In case you're connecting to more than one network
+    id_str="network_id" # ID string, for setting static IPs later on
+}
+```
+**Save and exit** with `ctrl + x`
 
-Git
-	1. Make git folder and clone repository to it
-		a. cd ~
-		b. mkdir git
-		c. cd git
-		d. git clone https://github.com/murrayireland/Rover-Code.git
-	2. Enter username and password
-	3. Generate SSH key to access repository without password
-		Generating a new SSH key and adding it to the ssh-agent - GitHub Help
+## Optional: Configure manual IPs for specific networks
+Open network interfaces: `sudo nano /etc/network/interfaces`
 
-RDP
-	1. Remove junk
-		a. sudo apt-get remove xrdp vnc4server tightvncserver
-	2. Reinstall tightvncserver and xrdp
-		a. sudo apt-get install tightvncserver
-		b. sudo apt-get intall xrdp
-	
-Video Streaming
-	1. Install VLC
-		a. sudo apt-get install vlc
+Add or change the following settings so that your **network interfaces** file looks like this:
+```
+allow-hotplug wlan0
+iface wlan0 inet manual
+wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
+
+iface network_id inet static
+    address 192.168.137.XX
+    netmask 255.255.255.0
+    gateway 192.168.137.1
+    dns-nameservers 192.168.137.1
+```
+I chose IPs in the range 192.168.137.11 - 14 for my rovers, as I was connecting them to my Surface's wifi hotspot which forces the 192.168.137.XX address.
+
+**Reboot** and open `resolve.conf`: `sudo nano /etc/resolv.conf`
+
+Make sure the **nameserver **is correct, it should be `nameserver 192.168.137.1`
+
+# Bluetooth
+Bluetooth support should be available if you have an up-to-date Raspbian installation. The Pi 3 includes a Bluetooth chip. If you're using an older Pi, you may need additional drivers or a different package to connect to other devices.
+
+Scan for available Bluetooth devices: ``hcitool scan``
+
+Turn on bluetoothctl and search for devices. Make sure your device, such as a Bluetooth gamepad, is in pair mode.
+```
+sudo bluetoothctl
+agent on
+default-agent
+scan on
+```
+
+You should see your device appear, with a MAC address in the form `XX:XX:XX:XX:XX`. To pair the device, enter `pair XX:XX:XX:XX:XX`. When it's been paired, trust it with `trust XX:XX:XX:XX:XX`, then connect to it with `connect XX:XX:XX:XX:XX`.
+
+Provided you haven't tried to connect the device to any other Raspberry Pis, phones or computers, it should automatically connect to the Pi whenever you turn the device on. If you lose the connection, just run through the above steps again.
