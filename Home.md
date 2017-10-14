@@ -5,7 +5,7 @@ The Rover-Code repo contains all the hardware code I wrote during a year-long pr
 1. [[Rover Overview]]
 2. [[Rover Components]]
 3. [[Raspberry Pi Setup]]
-4. Lynxmotion 4WD3 Specification (coming soon)
+4. [[Lynxmotion 4WD3 Specification]]
 5. Wild Thumper 4WD Specification (coming soon)
 6. Wild Thumper 6WD Specification (coming soon)
 7. Bogie Runt Rover Specification (coming soon)
