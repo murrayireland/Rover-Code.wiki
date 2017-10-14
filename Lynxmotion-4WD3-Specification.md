@@ -13,11 +13,18 @@
 
 ## Raspberry Pi Pin Allocation
 ### Key
+![Pin key](https://github.com/murrayireland/Rover-Code/blob/master/images/Lynxmotion_legend.png)
 
 ### Allocation
-| Pin | Use | Type | Use | Pin |
-| - | - | - | - | - |
-| 1 | 3.3 V to Vcc |  | 5 V blocked | 2 |
-| 3 | SDA |  | 5 V to UBEC + | 4 |
-| 5 | SCL |  | GND to UBEC - | 6 |
-| 7 | |  | | 8 |
+![Pin allocation](https://github.com/murrayireland/Rover-Code/blob/master/images/Lynxmotion_pins.png)
+
+## Motor Controller Pins
+| Pin | Use |
+| - | - |
+| VM | Battery + |
+| Vcc | |
+| GND | Battery -, GND |
+| PWMB | GPIO13 |
+| PWMB | GPIO13 |
+| PWMB | GPIO13 |
+| PWMB | GPIO13 |
